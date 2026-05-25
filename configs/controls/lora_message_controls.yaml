@@ -1,0 +1,14 @@
+# LoRA-message control variants used to test whether gains come from
+# question-conditioned agent-state messages rather than arbitrary injection.
+base: configs/main/qwen25_15b_ramdocs.yaml
+variants:
+  normal:
+    delta_control_mode: none
+  zero_delta:
+    delta_control_mode: zero
+  random_delta:
+    delta_control_mode: random
+  cross_question:
+    delta_control_mode: shuffle_question
+  shuffled_agents:
+    delta_control_mode: shuffle_agent

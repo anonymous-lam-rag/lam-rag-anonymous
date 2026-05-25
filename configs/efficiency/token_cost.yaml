@@ -1,0 +1,15 @@
+# Token-cost comparison template. The paper compares LAM-RAG at T=2 against
+# recurrent text baselines under their default protocols.
+lam_rag:
+  script: LaM-refine.py
+  num_rounds: 2
+  agent_receive: lora
+  final_agg_receive: text
+text_debate:
+  script: baseline/madam-origin-refine.py
+  num_rounds: 3
+  agent_context: history
+madam_rag:
+  script: baseline/madam-origin-refine.py
+  num_rounds: 3
+  agent_context: aggregator

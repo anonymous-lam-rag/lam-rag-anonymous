@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Runtime outputs
+logs/
+outputs/
+runs/
+cache/
+tmp/
+*.out
+*.log
+
+# Local environments and editor files
+.venv/
+venv/
+.env
+.vscode/
+.idea/
+
+# Large artifacts
+*.pt
+*.bin
+*.safetensors
+*.ckpt
+checkpoints/*
+!checkpoints/README.md
+
+# OS files
+.DS_Store

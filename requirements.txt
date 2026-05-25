@@ -1,0 +1,8 @@
+accelerate
+bitsandbytes
+numpy
+peft
+sentencepiece
+torch
+tqdm
+transformers

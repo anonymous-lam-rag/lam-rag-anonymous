@@ -1,0 +1,16 @@
+# Flow-control ablation template. Toggle `prune_mode` and `scale_mode` to
+# reproduce no-control, pruning-only, scaling-only, and full-controller variants.
+base: configs/main/qwen25_15b_ramdocs.yaml
+variants:
+  no_flow:
+    prune_mode: no
+    scale_mode: no
+  pruning_only:
+    prune_mode: mad
+    scale_mode: no
+  scaling_only:
+    prune_mode: no
+    scale_mode: continuous
+  full:
+    prune_mode: mad
+    scale_mode: continuous
