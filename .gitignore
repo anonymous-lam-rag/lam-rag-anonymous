@@ -30,6 +30,7 @@ checkpoints/*
 !checkpoints/README.md
 !checkpoints/*/
 !checkpoints/*/README.md
+!checkpoints/qwen2.5-1.5b-instruct_hidden32/epoch_0.pt
 
 # OS files
 .DS_Store

@@ -15,7 +15,6 @@ This projector is used with:
 The scripts use a 1-based `--inference_epoch` argument:
 `--inference_epoch 1` loads `epoch_0.pt`.
 
-The binary checkpoint is intentionally ignored by ordinary git. Share it using
-Git LFS, a GitHub Release, OpenReview supplementary upload, or another
-venue-approved anonymous artifact channel.
+The binary checkpoint is tracked with Git LFS. Use a Git LFS-enabled clone or
+run `git lfs pull` after cloning.
 Its SHA256 checksum is recorded in `../../checksums.sha256`.

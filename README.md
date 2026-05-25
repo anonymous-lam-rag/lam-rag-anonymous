@@ -40,9 +40,8 @@ For Qwen2.5-1.5B reproduction, the expected projector directory is:
 export PROJECTOR_PATH=checkpoints/qwen2.5-1.5b-instruct_hidden32
 ```
 
-The `epoch_0.pt` projector checkpoint is a large binary artifact and should be
-shared through Git LFS, a GitHub Release, OpenReview supplementary upload, or a
-venue-approved anonymous artifact link rather than ordinary git history.
+The `epoch_0.pt` projector checkpoint is a large binary artifact tracked with
+Git LFS. Use a Git LFS-enabled clone or fetch LFS objects after cloning.
 The current scripts use a 1-based `--inference_epoch` argument, so
 `--inference_epoch 1` loads `epoch_0.pt`.
 Use `checksums.sha256` to verify the processed evaluation splits and the
@@ -99,8 +98,9 @@ evaluation setup:
 
 Full benchmark data and any raw source files should be prepared according to
 each dataset's license and access policy. Backbone weights are not
-redistributed. Projector checkpoints can be supplied separately through the
-review system or a venue-approved anonymous artifact link.
+redistributed. The Qwen2.5-1.5B projector checkpoint is tracked with Git LFS;
+larger or additional checkpoints can be supplied separately through the review
+system or a venue-approved anonymous artifact link.
 Checksums for the included splits and the expected Qwen2.5-1.5B projector file
 are recorded in `checksums.sha256`.
 
