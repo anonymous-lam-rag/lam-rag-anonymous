@@ -28,6 +28,8 @@ venv/
 *.ckpt
 checkpoints/*
 !checkpoints/README.md
+!checkpoints/*/
+!checkpoints/*/README.md
 
 # OS files
 .DS_Store

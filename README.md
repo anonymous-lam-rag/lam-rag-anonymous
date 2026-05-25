@@ -17,6 +17,8 @@ multi-document retrieval-augmented generation.
 - `configs/`: lightweight setting snapshots for main, ablation, control, and
   efficiency experiments.
 - `data/examples/`: small smoke-test JSONL files.
+- `data/eval/`: processed evaluation splits used by the paper when their
+  redistribution is permitted.
 - `scripts/`: smoke-test wrappers and evaluation helpers.
 
 ## Environment
@@ -31,6 +33,20 @@ Large backbone model weights are not redistributed. Set `MODEL_NAME` to a
 HuggingFace model identifier or local model path. LAM-RAG runs with LoRA-message
 transport also require a frozen Text2LoRA projector directory containing
 `epoch_*.pt` files.
+
+For Qwen2.5-1.5B reproduction, the expected projector directory is:
+
+```bash
+export PROJECTOR_PATH=checkpoints/qwen2.5-1.5b-instruct_hidden32
+```
+
+The `epoch_0.pt` projector checkpoint is a large binary artifact and should be
+shared through Git LFS, a GitHub Release, OpenReview supplementary upload, or a
+venue-approved anonymous artifact link rather than ordinary git history.
+The current scripts use a 1-based `--inference_epoch` argument, so
+`--inference_epoch 1` loads `epoch_0.pt`.
+Use `checksums.sha256` to verify the processed evaluation splits and the
+separately shared Qwen2.5-1.5B projector artifact.
 
 ## Quick Smoke Test
 
@@ -73,11 +89,20 @@ The main LAM-RAG setting uses:
 
 ## Data And Checkpoints
 
-The included `data/examples/*.jsonl` files are smoke data only. Full benchmark
-data should be prepared according to each dataset's license and access policy.
-Backbone weights are not redistributed. Projector checkpoints can be supplied
-separately through the review system or a venue-approved anonymous artifact
-link.
+The included `data/examples/*.jsonl` files are smoke data. The processed
+evaluation splits in `data/eval/` correspond to the paper's matched-evidence
+evaluation setup:
+
+- `RAMDocs_test.jsonl` (500 examples)
+- `Ambigdocs_test_1000.jsonl` (1,000 examples)
+- `FaithEval_inconsistent_madamrag_sample1000_both.jsonl` (1,000 examples)
+
+Full benchmark data and any raw source files should be prepared according to
+each dataset's license and access policy. Backbone weights are not
+redistributed. Projector checkpoints can be supplied separately through the
+review system or a venue-approved anonymous artifact link.
+Checksums for the included splits and the expected Qwen2.5-1.5B projector file
+are recorded in `checksums.sha256`.
 
 ## Anonymity Note
 
